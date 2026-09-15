@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="robots" content="noindex, nofollow" />
+	<title>{{page_title}}</title>
+	<style>{{page_css}}</style>
+</head>
+<body>
+	<header class="traffic-header"><a href="{{home_url}}">{{site_name}}</a><span>Traffic statistics</span></header>
+	<main class="traffic-page">
+		<div class="traffic-heading"><p class="traffic-eyebrow">Site analytics</p><h1>{{site_name}} traffic</h1><p>Human visits are recorded once per browser session with their user-agent string, full referrer URL, and referrer hostname. IP addresses are not stored. Detected bots are reported separately.</p></div>
+		<section class="traffic-summary" aria-label="Traffic summary"><article><span>Human visits</span><strong>{{total_visits}}</strong></article><article><span>Humans, last 30 days</span><strong>{{visits_last_30_days}}</strong></article><article><span>Bot requests</span><strong>{{total_bot_visits}}</strong></article><article><span>Bots, last 30 days</span><strong>{{bot_visits_last_30_days}}</strong></article></section>
+		<section class="traffic-section"><div class="traffic-section-heading"><p class="traffic-eyebrow">Daily human visits</p><span>Last 30 days</span></div><ol class="traffic-chart" aria-label="Human visits per day">{{daily_chart}}</ol></section>
+		<section class="traffic-section" id="traffic-hourly"><div class="traffic-section-heading traffic-hourly-heading"><div><p class="traffic-eyebrow">Hourly human visits</p><span>{{selected_day}} · UTC</span></div><form class="traffic-day-picker" action="{{stats_path}}" method="get"><label for="traffic-day">Day</label><input id="traffic-day" name="day" type="date" value="{{selected_day}}" required /><button type="submit">View hours</button></form></div><div class="traffic-day-summary"><span>{{selected_day_human_visits}} human visit(s)</span><span>{{selected_day_bot_visits}} bot request(s)</span></div><ol class="traffic-chart traffic-hourly-chart" aria-label="Human visits by hour for {{selected_day}}, UTC">{{hourly_chart}}</ol></section>
+		<section class="traffic-section"><div class="traffic-section-heading"><p class="traffic-eyebrow">Top human referrals</p><span>All time</span></div>{{referral_table}}</section>
+		<section class="traffic-section"><div class="traffic-section-heading"><p class="traffic-eyebrow">Top human referrer URLs</p><span>Top 30 · all time</span></div>{{referral_url_table}}</section>
+		<section class="traffic-section"><div class="traffic-section-heading"><p class="traffic-eyebrow">Top human countries</p><span>All time</span></div>{{country_table}}</section>
+	</main>
+</body>
+</html>
